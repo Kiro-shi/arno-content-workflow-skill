@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arno Content Workflow"
+  short_description: "Produce Arno-style image posts safely"
+  default_prompt: "Use $arno-content-workflow to turn an Arno content idea into a checked storyboard, generation plan, and publishable asset package."
