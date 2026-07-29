@@ -1,45 +1,57 @@
-# Arno Content Workflow Skill
+# Arno Content Skills
 
-This repository contains a privacy-safe Codex skill for producing Arno-style character IP content packages.
+This repository contains two privacy-safe Codex skills with an explicit creative-to-image-production boundary.
 
-It helps an agent move from a rough idea to:
+## Skills
 
-- column fit and user-feeling judgment
-- short synopsis
-- wordless 4-panel or 6-panel storyboard
-- spatial/action logic check
-- prompt plan
-- Dreamina/Jimeng generation confirmation gate
-- generated image QA
-- rerun/edit recommendation
-- platform title, body copy, and tags
+### `arno-content-development`
+
+Develops a rough topic into one approved production basis:
+
+- story content → confirmed media set → approved static comic storyboard, approved animation/video timeline script, or both adaptations under one shared story core
+- wallpaper or other non-story single image → approved single-image production brief
+
+It stops before media production and never spends generation credits. The bundled production skill handles static image outputs; an approved animation/video timeline remains a valid creative endpoint but requires a separate motion-production workflow.
+
+Static and motion versions may coexist under one content ID. They share the canonical synopsis and constraints, use different script language, and are approved independently.
+
+### `arno-image-production`
+
+Accepts an explicitly approved static comic storyboard, an approved static section inside a dual-media master, or a single-image brief, then handles:
+
+- production-project setup
+- character and scene reference locking
+- prompt planning
+- Dreamina/Jimeng generation confirmation
+- generated-image QA
+- rerun decisions
+- user-approved final-file archiving
+
+It does not silently rewrite the upstream creative basis.
 
 ## Install
 
-Use the skill installer with this repository and the skill path:
-
-```bash
-$skill-installer install https://github.com/Kiro-shi/arno-content-workflow-skill --path arno-content-workflow
-```
-
-## Use
-
-Example prompt:
+Install both skill paths from this repository:
 
 ```text
-Use $arno-content-workflow to turn this idea into a 6-panel wordless image post: my phone charged all night but stayed at 3% because the plug was never in the wall.
+$skill-installer install https://github.com/Kiro-shi/arno-content-workflow-skill --path arno-content-development
+$skill-installer install https://github.com/Kiro-shi/arno-content-workflow-skill --path arno-image-production
+```
+
+## Example use
+
+```text
+Use $arno-content-development to turn “八月低电量锁屏” into an approved single-image production brief.
+```
+
+After approval:
+
+```text
+Use $arno-image-production to produce image candidates from the approved ARNO brief.
 ```
 
 ## Privacy
 
-This repo intentionally excludes:
+This repository excludes credentials, tokens, account state, credit logs, raw generation responses, private local paths, unreleased image assets, local project files, and generated media.
 
-- API keys, tokens, cookies, and account credentials
-- Dreamina/Jimeng account state or credit logs
-- raw generation JSON
-- private local paths
-- unreleased image assets
-- local project files and generated media
-
-The skill requires confirmation before spending generation credits or running reruns.
-
+Image generation and every rerun require explicit user confirmation before spending credits.

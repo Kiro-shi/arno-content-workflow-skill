@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿诺内容创作"
+  short_description: "把阿诺选题发展为静态、动态、双版本或单图制作依据"
+  default_prompt: "Use $arno-content-development to develop this Arno idea into the correct approved static, motion, or single-image production basis."

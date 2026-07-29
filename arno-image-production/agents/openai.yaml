@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿诺图片内容制作"
+  short_description: "从已确认分镜完成阿诺图片生成、质检、归档与平台文案"
+  default_prompt: "Use $arno-image-production to turn this approved Arno production basis into checked images and natural platform-ready copy."
